@@ -1,0 +1,29 @@
+:root {
+    --Blue-500: hsl(233, 67%, 56%);
+    --Blue-700: hsl(248, 70%, 36%);
+
+    --Neutral-900: hsl(243, 96%, 9%);
+    --Neutral-800: hsl(243, 27%, 20%);
+    --Neutral-700: hsl(243, 23%, 24%);
+    --Neutral-600: hsl(243, 23%, 30%);
+    --Neutral-300: hsl(240, 6%, 70%);
+    --Neutral-200: hsl(250, 6%, 84%);
+    --Neutral-0: hsl(0, 0%, 100%);
+    
+    --Orange-500: hsl(28, 100%, 52%);
+
+    --fontsize-p: 18px;
+    --DMSans: DM Sans, arial;
+    --fw-300: 300;
+    --fw-500: 500;
+    --fw-600: 600;
+    --fw-600i: 600i;
+    --fw-700: 700;
+    --BricoGrotesque: Bricolage Grotesque, arial;
+}
+
+body {
+    background: var(--Blue-700);
+    color: var(--Neutral-0);
+    font-family: var(--DMSans);
+}
