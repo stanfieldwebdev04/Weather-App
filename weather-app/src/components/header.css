@@ -1,0 +1,138 @@
+.weatherLogo img {
+    width: 150px;
+    height: 50px;
+    margin-left: 10px;
+    margin-top: 10px;
+}
+
+.header {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    line-height: 1.25;
+}
+
+.unitDropdown {
+    position: relative;
+}
+
+.unit-select {
+    background: var(--Neutral-700);
+    border: none;
+    padding: 10px;
+    display: flex;
+    align-items: center;
+    border-radius: 8px;
+    color: var(--Neutral-0);
+    text-align: center;
+    cursor: pointer;
+    font-size: 14px;
+    white-space: nowrap;
+    margin-right: 10px;
+}
+
+.unit-select:focus-visible,
+.menu-container button:focus-visible {
+    outline: 2px solid var(--Neutral-0);
+    outline-offset: 2px;
+    transition: 0.5s ease;
+}
+
+.dropdown-gear {
+    margin-right: 5px;
+}
+
+.dropdown-arrow {
+    margin-left: 5px;
+}
+
+.menu-container {
+    position: absolute;
+    z-index: 1000;
+    top: calc(100% + 10px);
+    right: 0;
+    box-sizing: border-box;
+    width: 216px;
+    max-width: calc(100vw - 24px);
+    padding: 8px;
+    background: var(--Neutral-800);
+    border: 1px solid var(--Neutral-600);
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgb(0 0 0 / 20%);
+    transition: 0.5s ease;
+}
+
+.switch-units {
+    width: 100%;
+    padding: 8px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--Neutral-0);
+    font: inherit;
+    font-size: 14px;
+    text-align: left;
+    cursor: pointer;
+}
+
+.switch-units:hover {
+    background: var(--Neutral-700);
+}
+
+.menu-container .options {
+    margin: 4px 0 0;
+    padding: 0;
+}
+
+.options fieldset {
+    min-inline-size: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+.options fieldset + fieldset {
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px solid var(--Neutral-600);
+}
+
+.options legend {
+    padding: 0 8px;
+    color: var(--Neutral-300);
+    font-size: 14px;
+}
+
+.menu-container .options li {
+    position: relative;
+    padding: 10px 32px 10px 8px;
+    border-radius: 8px;
+    font-size: 14px;
+    list-style: none;
+    transition: 0.3s ease;
+}
+
+.menu-container .options li.is-selected {
+    background: var(--Neutral-700);
+    transition: 1s ease;
+}
+
+.menu-container .options li.is-selected::after {
+    position: absolute;
+    top: 50%;
+    right: 10px;
+    width: 14px;
+    height: 11px;
+    background: url("/assets/images/icon-checkmark.svg") center / contain no-repeat;
+    content: "";
+    transform: translateY(-50%);
+    transition: 1s ease;
+}
+
+@media (max-width: 320px) {
+    .weatherLogo img {
+        width: min(150px, 42vw);
+    }
+}
+

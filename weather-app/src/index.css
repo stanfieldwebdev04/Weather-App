@@ -23,7 +23,17 @@
 }
 
 body {
-    background: var(--Blue-700);
+    background: var(--Neutral-900);
     color: var(--Neutral-0);
     font-family: var(--DMSans);
+    max-width: 360px;
+    font-size: var(--fontsize-p);
+    width: 100vw;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.attribution a {
+    text-decoration: none;
+    color: var(--Neutral-300);
 }
