@@ -130,6 +130,35 @@
     transition: 1s ease;
 }
 
+@media (min-width: 1216px) {
+    .header {
+        height: 50px;
+        padding-top: 48px;
+    }
+
+    .weatherLogo img {
+        width: 205px;
+        height: 50px;
+        margin: 0;
+    }
+
+    .unit-select {
+        margin-right: 0;
+        padding: 11px 14px;
+        font-size: 16px;
+    }
+}
+
+@media (min-width: 361px) and (max-width: 1215px) {
+    .weatherLogo img {
+        margin: 0;
+    }
+
+    .unit-select {
+        margin-right: 0;
+    }
+}
+
 @media (max-width: 320px) {
     .weatherLogo img {
         width: min(150px, 42vw);

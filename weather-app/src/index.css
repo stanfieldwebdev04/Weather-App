@@ -26,9 +26,10 @@ body {
     background: var(--Neutral-900);
     color: var(--Neutral-0);
     font-family: var(--DMSans);
-    max-width: 360px;
+    box-sizing: border-box;
+    max-width: 1216px;
     font-size: var(--fontsize-p);
-    width: 100vw;
+    width: 100%;
     margin-left: auto;
     margin-right: auto;
 }
@@ -36,4 +37,58 @@ body {
 .attribution a {
     text-decoration: none;
     color: var(--Neutral-300);
+}
+
+        /* Responsive Design Media Queries */
+
+
+        /* Tablet Design */
+@media (min-width: 1216px) {
+    body {
+        max-width: 1216px;
+        width: 100%;
+    }
+
+    main {
+        display: grid;
+        grid-template-columns: minmax(0, 800px) 360px;
+        grid-template-areas:
+            "header header"
+            "search search"
+            "weather hourly"
+            "daily hourly";
+        column-gap: 24px;
+    }
+
+    .header {
+        grid-area: header;
+    }
+
+    .searchContainer {
+        grid-area: search;
+    }
+
+    .currentForecast {
+        grid-area: weather;
+    }
+
+    .dailyForecast {
+        grid-area: daily;
+    }
+
+    .hourlyForecast {
+        grid-area: hourly;
+        height: auto;
+    }
+
+    .attribution {
+        display: none;
+    }
+}
+
+@media (min-width: 361px) and (max-width: 1215px) {
+    main {
+        box-sizing: border-box;
+        padding-inline: clamp(16px, 4vw, 48px);
+    }
 }

@@ -49,3 +49,37 @@
 .tempLow {
     color: var(--Neutral-300);
 }
+
+@media (min-width: 361px) and (max-width: 1215px) {
+    .dailyForecast {
+        width: 100%;
+    }
+}
+
+@media (min-width: 600px) and (max-width: 1215px) {
+    .dailyForecastGrid {
+        grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+    }
+}
+
+@media (min-width: 1216px) {
+    .dailyForecast {
+        width: 800px;
+        margin: 32px 0 0;
+    }
+
+    .dailyForecast h4 {
+        margin-bottom: 20px;
+        font-size: 20px;
+    }
+
+    .dailyForecastGrid {
+        grid-template-columns: repeat(7, minmax(0, 1fr));
+        gap: 16px;
+    }
+
+    .dailyCard {
+        min-height: 165px;
+        padding: 12px 10px 10px;
+    }
+}

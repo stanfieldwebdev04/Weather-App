@@ -18,7 +18,15 @@
     display: flex;
     align-items: center;
     justify-content: flex-start;
-    margin-top: 10px;
+    margin-top: 0;
+}
+
+.searchForm {
+    display: flex;
+    width: 90%;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
 }
 
 .searchSection input {
@@ -37,9 +45,8 @@
 }
 
 .searchContainer button {
-    width: calc(100vw - 10%);
+    width: 100%;
     padding: 15px;
-    margin-top: 15px;
     background: var(--Blue-500);
     color: var(--Neutral-0);
     font-size: 16px;
@@ -47,7 +54,138 @@
     border-radius: 10px;
 }
 
-.searchSection, .searchContainer button {
-    width: 90%;
+.searchSection {
+    width: 100%;
     box-sizing: border-box;
+}
+
+@media (min-width: 361px) and (max-width: 1215px) {
+    .searchForm {
+        width: 100%;
+    }
+
+    .searchSection input {
+        min-width: 0;
+        width: 100%;
+    }
+}
+
+@media (min-width: 600px) and (max-width: 1215px) {
+    .searchContainer h1 {
+        font-size: clamp(32px, 4vw, 48px);
+    }
+
+    .searchContainer h1 br {
+        display: none;
+    }
+
+    .searchContainer {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 112px;
+        gap: 16px;
+        margin-top: 32px;
+    }
+
+    .searchContainer h1 {
+        grid-column: 1 / -1;
+        margin: 0 0 16px;
+        line-height: 1.2;
+    }
+
+    .searchForm {
+        grid-column: 1 / -1;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 112px;
+        gap: 16px;
+    }
+
+    .searchSection,
+    .searchContainer button {
+        height: 60px;
+        margin: 0;
+    }
+
+    .searchSection {
+        padding: 16px 20px;
+    }
+
+    .searchSection img {
+        margin-left: 0;
+    }
+
+    .searchContainer button {
+        align-self: start;
+        padding: 15px 20px;
+    }
+
+    .searchError {
+        grid-column: 1 / -1;
+    }
+}
+
+.searchError {
+    width: 100%;
+    margin: 8px 0 0;
+    color: #ffb4ab;
+    font-size: 14px;
+}
+
+@media (min-width: 1216px) {
+    .searchContainer {
+        display: grid;
+        grid-template-columns: 656px 112px;
+        justify-content: center;
+        column-gap: 16px;
+        margin-top: 64px;
+    }
+
+    .searchContainer h1 {
+        grid-column: 1 / -1;
+        margin: 0 0 50px;
+        font-size: 48px;
+        line-height: 1.2;
+        white-space: normal;
+    }
+
+    .searchForm {
+        grid-column: 1 / -1;
+        display: grid;
+        grid-template-columns: 656px 112px;
+        justify-content: center;
+        column-gap: 16px;
+        width: 100%;
+    }
+
+    .searchContainer h1 br {
+        display: none;
+    }
+
+    .searchSection,
+    .searchContainer button {
+        width: 100%;
+        height: 64px;
+        margin: 0;
+    }
+
+    .searchSection {
+        padding: 16px 20px;
+    }
+
+    .searchSection input {
+        width: 100%;
+        margin-left: 14px;
+        font-size: 18px;
+    }
+
+    .searchSection img {
+        width: 24px;
+        height: 24px;
+        margin-left: 0;
+    }
+
+    .searchContainer button {
+        align-self: start;
+        padding: 15px 24px;
+        font-size: 18px;
+    }
 }

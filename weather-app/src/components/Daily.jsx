@@ -1,32 +1,28 @@
 import './daily.css'
+import { formatForecastDay, getWeatherCondition } from '../weatherUtils.js'
 
-const dailyForecast = [
-    { day: 'Tue', condition: 'Rain', icon: 'icon-rain.webp', high: 68, low: 57 },
-    { day: 'Wed', condition: 'Drizzle', icon: 'icon-drizzle.webp', high: 70, low: 59 },
-    { day: 'Thu', condition: 'Sunny', icon: 'icon-sunny.webp', high: 75, low: 57 },
-    { day: 'Fri', condition: 'Partly cloudy', icon: 'icon-partly-cloudy.webp', high: 77, low: 55 },
-    { day: 'Sat', condition: 'Thunderstorm', icon: 'icon-storm.webp', high: 70, low: 59 },
-    { day: 'Sun', condition: 'Rain', icon: 'icon-rain.webp', high: 77, low: 61 },
-    { day: 'Mon', condition: 'Fog', icon: 'icon-fog.webp', high: 75, low: 59 },
-]
+export default function Daily({ forecast }) {
+    const { daily, daily_units: units } = forecast
 
-export default function Daily() {
     return (
         <section className="dailyForecast">
             <h4>Daily forecast</h4>
 
             <div className="dailyForecastGrid">
-                {dailyForecast.map(({ day, condition, icon, high, low }) => (
-                    <div className="dailyCard" key={day}>
-                        <span className="dayOfWeek">{day}</span>
-                        <img src={`/assets/images/${icon}`} alt={condition} />
+                {daily.time.map((date, index) => {
+                    const condition = getWeatherCondition(daily.weather_code[index])
 
-                        <div className="dailyTemps">
-                            <span className="tempHigh">{high}°</span>
-                            <span className="tempLow">{low}°</span>
+                    return (
+                        <div className="dailyCard" key={date}>
+                            <span className="dayOfWeek">{formatForecastDay(date)}</span>
+                            <img src={`/assets/images/${condition.icon}`} alt={condition.description} />
+                            <div className="dailyTemps">
+                                <span className="tempHigh">{Math.round(daily.temperature_2m_max[index])}{units.temperature_2m_max}</span>
+                                <span className="tempLow">{Math.round(daily.temperature_2m_min[index])}{units.temperature_2m_min}</span>
+                            </div>
                         </div>
-                    </div>
-                ))}
+                    )
+                })}
             </div>
         </section>
     )

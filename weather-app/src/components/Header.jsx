@@ -1,29 +1,31 @@
 import { useState } from 'react'
 import "./header.css"
 
-export default function Header() {
+export default function Header({ isImperial, onToggleUnitSystem }) {
     const [menu, setMenu] = useState(false)
     const toggleMenu = () => {
         setMenu((prev) => !prev)
     }
 
-    const [isImperial, setIsImperial] = useState(false)
-    const toggleUnitSystem = () => {
-        setIsImperial((prev) => !prev)
-    }
-
     return (
         <section className="header">
             <div className="weatherLogo">
-                <img src="/assets/images/logo.svg" />
+                <img src="/assets/images/logo.svg" alt="Weather Now" />
             </div>
 
             <div className="unitDropdown">
-                <button onClick={toggleMenu} className="unit-select" aria-expanded={menu} aria-haspopup="menu"><img className="dropdown-gear" src="/assets/images/icon-units.svg" /> Units <img className="dropdown-arrow" src="/assets/images/icon-dropdown.svg" /></button>
+                <button onClick={toggleMenu} className="unit-select" type="button" aria-expanded={menu} aria-haspopup="menu"><img className="dropdown-gear" src="/assets/images/icon-units.svg" alt="" /> Units <img className="dropdown-arrow" src="/assets/images/icon-dropdown.svg" alt="" /></button>
 
                 {menu && (
                     <div className="menu-container">
-                        <button className="switch-units" onClick={toggleUnitSystem}>
+                        <button
+                            className="switch-units"
+                            onClick={() => {
+                                setMenu(false)
+                                onToggleUnitSystem()
+                            }}
+                            type="button"
+                        >
                             Switch to {isImperial ? "Metric" : "Imperial"}
                         </button>
                         <ul className="options">

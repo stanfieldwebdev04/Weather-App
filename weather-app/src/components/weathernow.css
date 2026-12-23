@@ -76,3 +76,115 @@
     font-size: 32px;
     font-weight: var(--fw-300);
 }
+
+@media (min-width: 361px) and (max-width: 1215px) {
+    .currentConditions,
+    .currentForecastGrid {
+        width: 100%;
+    }
+
+    .currentConditions {
+        margin-inline: 0;
+    }
+}
+
+@media (min-width: 600px) and (max-width: 1215px) {
+    .currentConditions {
+        height: clamp(240px, 30vw, 286px);
+        padding: clamp(20px, 4vw, 32px);
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        background-image: url('/assets/images/bg-today-large.svg');
+        background-size: cover;
+    }
+
+    .currentConditionsHeader {
+        align-items: flex-start;
+        text-align: left;
+    }
+
+    .currentConditionsHeader h2 {
+        font-size: clamp(22px, 3vw, 28px);
+    }
+
+    .currentConditionsWeather {
+        justify-content: flex-end;
+        gap: clamp(8px, 2vw, 24px);
+    }
+
+    .currentConditionsWeather img {
+        width: clamp(72px, 10vw, 120px);
+        height: clamp(72px, 10vw, 120px);
+    }
+
+    .currentConditionsWeather span {
+        font-size: clamp(56px, 8vw, 96px);
+    }
+
+    .currentForecastGrid {
+        grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    }
+}
+
+@media (min-width: 1216px) {
+    .currentConditions {
+        width: 800px;
+        height: 286px;
+        margin: 30px 0 0;
+        padding: 24px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        background-image: url('/assets/images/bg-today-large.svg');
+        background-size: cover;
+    }
+
+    .currentConditionsHeader {
+        align-items: flex-start;
+        justify-content: center;
+        text-align: left;
+    }
+
+    .currentConditionsHeader h2 {
+        margin: 0 0 10px;
+        font-size: 28px;
+    }
+
+    .currentConditionsHeader p {
+        margin: 0;
+        font-size: 16px;
+    }
+
+    .currentConditionsWeather {
+        justify-content: flex-end;
+        gap: 24px;
+    }
+
+    .currentConditionsWeather img {
+        width: 120px;
+        height: 120px;
+    }
+
+    .currentConditionsWeather span {
+        font-size: 96px;
+        line-height: 1;
+    }
+
+    .currentForecastGrid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        width: 800px;
+        margin: 20px 0 0;
+    }
+
+    .currentForecastGrid > div {
+        min-height: 118px;
+        padding: 16px 20px;
+    }
+
+    .currentForecastGrid h3 {
+        margin-bottom: 14px;
+    }
+
+    .currentForecastGrid span {
+        font-size: 30px;
+    }
+}
